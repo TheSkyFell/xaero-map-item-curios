@@ -26,7 +26,8 @@ public final class CuriosItemCheck {
         } catch (RuntimeException | LinkageError e) {
             // Never break the map over this
             failed = true;
-            LOG.error("Couldn't read Curios slots; the map item now only counts from the hotbar, off hand and armour", e);
+            LOG.error("Couldn't read Curios slots; the map item now only counts from the hotbar, off hand and "
+                    + "armour", e);
             return false;
         }
     }
