@@ -20,6 +20,8 @@ public abstract class WorldMapItemMixin {
     @Inject(method = "hasItem(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/Item;)Z",
             at = @At("RETURN"), cancellable = true, remap = false)
     private static void xaero_map_item_curios$curios(Player player, Item item, CallbackInfoReturnable<Boolean> cir) {
-        if (!cir.getReturnValueZ() && CuriosItemCheck.isWorn(player, item)) cir.setReturnValue(true);
+        if (!cir.getReturnValueZ() && CuriosItemCheck.isWorn(player, item)) {
+            cir.setReturnValue(true);
+        }
     }
 }

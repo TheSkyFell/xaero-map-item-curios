@@ -12,7 +12,9 @@ public final class CuriosItemCheck {
     private CuriosItemCheck() {}
 
     public static boolean isWorn(Player player, Item item) {
-        if (player == null || item == null || item == Items.AIR || failed) return false;
+        if (player == null || item == null || item == Items.AIR || failed) {
+            return false;
+        }
         try {
             return CuriosApi.getCuriosInventory(player).map(handler -> handler.isEquipped(item)).orElse(false);
         } catch (RuntimeException | LinkageError e) {
